@@ -1,0 +1,40 @@
+{
+  "wbsStructure": {
+    "id": "wbs_test",
+    "categories": [
+      {
+        "id": "cat_revenue",
+        "name": "revenue",
+        "lineItems": [
+          {
+            "id": "li_total_revenue",
+            "name": "total_revenue",
+            "displayName": "Total Revenue",
+            "isCalculated": false,
+            "isRequired": true,
+            "dataType": "currency"
+          },
+          {
+            "id": "li_gross_profit",
+            "name": "gross_profit", 
+            "displayName": "Gross Profit",
+            "isCalculated": true,
+            "isRequired": true,
+            "dataType": "currency"
+          }
+        ]
+      }
+    ]
+  },
+  "industry": "saas",
+  "complexity": "intermediate",
+  "context": {
+    "documentType": "profitability-analysis",
+    "timeframe": "quarterly"
+  },
+  "preferences": {
+    "includeIndustryStandards": true,
+    "includeFormulas": true,
+    "includeValidation": true
+  }
+}

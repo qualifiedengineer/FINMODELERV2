@@ -1,0 +1,74 @@
+{
+  "structure": {
+    "id": "wbs_test",
+    "title": "Cash Flow Forecast",
+    "description": "Basic cash flow analysis",
+    "documentType": "cash-flow-forecast",
+    "industry": "saas",
+    "complexity": "intermediate",
+    "categories": [
+      {
+        "id": "cat_revenue",
+        "name": "revenue",
+        "displayName": "Revenue",
+        "lineItems": [
+          {
+            "id": "li_total_revenue",
+            "name": "total_revenue",
+            "displayName": "Total Revenue",
+            "description": "Total revenue from all sources",
+            "dataType": "currency",
+            "isCalculated": false,
+            "isRequired": true,
+            "category": "revenue",
+            "level": 1
+          },
+          {
+            "id": "li_mrr",
+            "name": "mrr",
+            "displayName": "Monthly Recurring Revenue",
+            "description": "Monthly recurring revenue",
+            "dataType": "currency",
+            "isCalculated": true,
+            "isRequired": true,
+            "category": "revenue",
+            "level": 1
+          }
+        ]
+      }
+    ]
+  },
+  "formulas": {
+    "id": "formula_set_test",
+    "formulas": [
+      {
+        "lineItemId": "li_mrr",
+        "lineItemName": "mrr",
+        "formula": "total_revenue / 12",
+        "dependencies": ["total_revenue"],
+        "description": "Calculate MRR from annual revenue",
+        "validation": {
+          "required": true,
+          "type": "currency",
+          "min": 0
+        },
+        "industryRelevance": 1.0,
+        "confidence": 0.9
+      }
+    ]
+  },
+  "options": {
+    "timeConfiguration": {
+      "scale": "quarterly",
+      "periods": 4,
+      "startDate": "2024-01-01T00:00:00.000Z",
+      "endDate": "2024-12-31T00:00:00.000Z",
+      "labels": ["Q1 2024", "Q2 2024", "Q3 2024", "Q4 2024"],
+      "fiscalYearStart": 1
+    },
+    "includeMetadata": true,
+    "enableRealTimeCalculation": true,
+    "enableValidation": true,
+    "includeExampleData": true
+  }
+}

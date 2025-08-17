@@ -1,0 +1,7 @@
+{
+  "prompt": "I need a profitability analysis for my SaaS company",
+  "context": {
+    "businessType": "SaaS",
+    "timeframe": "quarterly"
+  }
+}

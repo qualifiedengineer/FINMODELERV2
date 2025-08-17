@@ -1,0 +1,23 @@
+{
+  "documentType": "profitability-analysis",
+  "industry": "saas",
+  "complexity": "intermediate",
+  "context": {
+    "businessType": "SaaS",
+    "timeframe": "quarterly",
+    "analysisGoals": ["determine profitability", "identify cost optimization opportunities"],
+    "keyMetrics": ["MRR", "CAC", "LTV", "churn rate"]
+  },
+  "preferences": {
+    "includeIndustryStandards": true,
+    "includeBenchmarks": false,
+    "includeFormulas": true,
+    "includeValidation": true,
+    "maxDepth": 3,
+    "maxLineItems": 25,
+    "prioritizeSimplicity": false,
+    "includeExamples": true,
+    "currency": "USD",
+    "locale": "en-US"
+  }
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test AI Document Generation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .loading { background-color: #fff3cd; border-color: #ffeaa7; }
+        button { padding: 10px 20px; margin: 10px 0; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto; }
+        .prompt-input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Document Generation Test</h1>
+        
+        <div class="test-section">
+            <h2>Test Document Generation</h2>
+            <input type="text" class="prompt-input" id="promptInput" 
+                   placeholder="Enter your prompt (e.g., 'Create a profitability analysis for my SaaS startup')"
+                   value="Create a profitability analysis for my SaaS startup">
+            <br>
+            <button onclick="testDocumentGeneration()">Generate Document</button>
+            <div id="generationResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Test Individual APIs</h2>
+            <button onclick="testClassification()">Test Classification API</button>
+            <button onclick="testWBSGeneration()">Test WBS Generation API</button>
+            <button onclick="testHealthCheck()">Test Health Check</button>
+            <div id="apiResults"></div>
+        </div>
+    </div>
+
+    <script>
+        async function testDocumentGeneration() {
+            const prompt = document.getElementById('promptInput').value;
+            const resultDiv = document.getElementById('generationResult');
+            
+            resultDiv.innerHTML = '<div class="loading">Generating document... This may take a few moments.</div>';
+            
+            try {
+                // Step 1: Classification
+                console.log('Step 1: Classifying document request...');
+                const classificationResponse = await fetch('/api/documents/classify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt })
+                });
+                
+                const classificationData = await classificationResponse.json();
+                console.log('Classification result:', classificationData);
+                
+                if (!classificationData.success) {
+                    throw new Error('Classification failed: ' + classificationData.error);
+                }
+                
+                // Step 2: WBS Generation
+                console.log('Step 2: Generating WBS structure...');
+                const wbsResponse = await fetch('/api/wbs/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        documentType: classificationData.classification.documentType,
+                        industry: classificationData.classification.industry,
+                        complexity: classificationData.classification.complexity,
+                        context: {
+                            businessType: 'General',
+                            timeframe: 'Annual'
+                        },
+                        preferences: {
+                            includeIndustryStandards: true,
+                            includeFormulas: true,
+                            maxLineItems: 20,
+                            currency: 'USD'
+                        }
+                    })
+                });
+                
+                const wbsData = await wbsResponse.json();
+                console.log('WBS result:', wbsData);
+                
+                if (!wbsData.success) {
+                    throw new Error('WBS generation failed: ' + wbsData.error);
+                }
+                
+                // Success!
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h3>✅ Document Generation Successful!</h3>
+                        <p><strong>Document Type:</strong> ${classificationData.classification.documentType}</p>
+                        <p><strong>Industry:</strong> ${classificationData.classification.industry}</p>
+                        <p><strong>Title:</strong> ${wbsData.result.structure.title}</p>
+                        <p><strong>Categories:</strong> ${wbsData.result.structure.categories.length}</p>
+                        <p><strong>Total Line Items:</strong> ${wbsData.result.structure.metadata.totalLineItems}</p>
+                        <p><strong>Confidence:</strong> ${Math.round(wbsData.result.confidence * 100)}%</p>
+                        
+                        <details>
+                            <summary>View Full Structure</summary>
+                            <pre>${JSON.stringify(wbsData.result.structure, null, 2)}</pre>
+                        </details>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Document generation failed:', error);
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <h3>❌ Document Generation Failed</h3>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p>Check the browser console for more details.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        async function testClassification() {
+            const resultDiv = document.getElementById('apiResults');
+            try {
+                const response = await fetch('/api/documents/classify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: 'Create a profitability analysis for my SaaS startup' })
+                });
+                const data = await response.json();
+                resultDiv.innerHTML = `<div class="success"><h4>Classification API ✅</h4><pre>${JSON.stringify(data, null, 2)}</pre></div>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error"><h4>Classification API ❌</h4><p>${error.message}</p></div>`;
+            }
+        }
+        
+        async function testWBSGeneration() {
+            const resultDiv = document.getElementById('apiResults');
+            try {
+                const response = await fetch('/api/wbs/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        documentType: 'profitability-analysis',
+                        industry: 'saas',
+                        complexity: 'intermediate',
+                        context: { businessType: 'Startup' },
+                        preferences: { includeFormulas: true, maxLineItems: 10 }
+                    })
+                });
+                const data = await response.json();
+                resultDiv.innerHTML = `<div class="success"><h4>WBS Generation API ✅</h4><pre>${JSON.stringify(data, null, 2)}</pre></div>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error"><h4>WBS Generation API ❌</h4><p>${error.message}</p></div>`;
+            }
+        }
+        
+        async function testHealthCheck() {
+            const resultDiv = document.getElementById('apiResults');
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                resultDiv.innerHTML = `<div class="success"><h4>Health Check ✅</h4><pre>${JSON.stringify(data, null, 2)}</pre></div>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error"><h4>Health Check ❌</h4><p>${error.message}</p></div>`;
+            }
+        }
+    </script>
+</body>
+</html>

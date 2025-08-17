@@ -1,0 +1,63 @@
+{
+  "structure": {
+    "id": "wbs_test",
+    "title": "Cash Flow Forecast",
+    "description": "Basic cash flow analysis",
+    "documentType": "cash-flow-forecast",
+    "industry": "saas",
+    "complexity": "intermediate",
+    "categories": [
+      {
+        "id": "cat_revenue",
+        "name": "revenue",
+        "displayName": "Revenue",
+        "lineItems": [
+          {
+            "id": "li_total_revenue",
+            "name": "total_revenue",
+            "displayName": "Total Revenue",
+            "description": "Total revenue from all sources",
+            "dataType": "currency",
+            "isCalculated": false,
+            "isRequired": true,
+            "category": "revenue",
+            "level": 1
+          }
+        ]
+      }
+    ]
+  },
+  "formulas": {
+    "id": "formula_set_test",
+    "formulas": [
+      {
+        "lineItemId": "li_total_revenue",
+        "lineItemName": "total_revenue",
+        "formula": "SUM(revenue_streams)",
+        "dependencies": [],
+        "description": "Total revenue calculation",
+        "validation": {
+          "required": true,
+          "type": "currency",
+          "min": 0
+        },
+        "industryRelevance": 1.0,
+        "confidence": 0.9
+      }
+    ]
+  },
+  "options": {
+    "timeConfiguration": {
+      "scale": "annual",
+      "periods": 5,
+      "startDate": "2024-01-01T00:00:00.000Z",
+      "endDate": "2028-12-31T00:00:00.000Z",
+      "labels": ["TTM", "2024", "2025", "2026", "2027"],
+      "fiscalYearStart": 1
+    },
+    "includeMetadata": true,
+    "enableRealTimeCalculation": true,
+    "enableValidation": true,
+    "includeExampleData": true
+  }
+}

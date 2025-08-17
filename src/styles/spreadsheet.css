@@ -1,0 +1,172 @@
+/* Google Sheets-like styling for react-data-grid */
+
+.rdg {
+  border: 1px solid #dadce0;
+  font-family: 'Roboto', 'Arial', sans-serif;
+  font-size: 13px;
+  --rdg-color: #202124;
+  --rdg-border-color: #dadce0;
+  --rdg-summary-border-color: #dadce0;
+  --rdg-background-color: #ffffff;
+  --rdg-header-background-color: #f8f9fa;
+  --rdg-header-draggable-background-color: #f1f3f4;
+  --rdg-row-hover-background-color: #f8f9fa;
+  --rdg-row-selected-background-color: #e8f0fe;
+  --rdg-row-selected-hover-background-color: #d2e3fc;
+  --rdg-checkbox-color: #1a73e8;
+  --rdg-checkbox-focus-color: #1a73e8;
+  --rdg-checkbox-disabled-border-color: #dadce0;
+  --rdg-checkbox-disabled-background-color: #f8f9fa;
+  --rdg-selection-color: #1a73e8;
+  --rdg-font-size: 13px;
+}
+
+.rdg-header-row {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dadce0;
+  font-weight: 500;
+}
+
+.rdg-cell {
+  border-right: 1px solid #dadce0;
+  border-bottom: 1px solid #dadce0;
+  padding: 8px 12px;
+  line-height: 20px;
+}
+
+.rdg-cell:focus-within {
+  outline: 2px solid #1a73e8;
+  outline-offset: -2px;
+}
+
+.rdg-cell.rdg-cell-frozen {
+  background-color: #ffffff;
+  border-right: 2px solid #dadce0;
+}
+
+.rdg-cell.rdg-cell-frozen:last-child {
+  border-right: 2px solid #1a73e8;
+}
+
+.rdg-row:hover {
+  background-color: #f8f9fa;
+}
+
+.rdg-row.rdg-row-selected {
+  background-color: #e8f0fe;
+}
+
+.rdg-row.rdg-row-selected:hover {
+  background-color: #d2e3fc;
+}
+
+/* Calculated cell styling */
+.calculated-cell {
+  background-color: #f0f7ff !important;
+  color: #1565c0;
+  font-weight: 500;
+}
+
+.calculated-cell:hover {
+  background-color: #e3f2fd !important;
+}
+
+/* Formula bar styling */
+.formula-bar {
+  border: 1px solid #dadce0;
+  border-top: none;
+  background-color: #ffffff;
+  padding: 8px 12px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 13px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+/* Menu bar styling */
+.menu-bar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dadce0;
+  font-family: 'Roboto', 'Arial', sans-serif;
+}
+
+.menu-item {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #3c4043;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+  background-color: #f1f3f4;
+}
+
+.menu-dropdown {
+  background-color: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+  min-width: 160px;
+}
+
+.menu-dropdown-item {
+  padding: 8px 16px;
+  color: #3c4043;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-dropdown-item:hover {
+  background-color: #f1f3f4;
+}
+
+.menu-dropdown-divider {
+  height: 1px;
+  background-color: #dadce0;
+  margin: 4px 0;
+}
+
+/* Input styling */
+.rdg-text-editor {
+  border: 2px solid #1a73e8;
+  border-radius: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-family: 'Roboto', 'Arial', sans-serif;
+}
+
+.rdg-text-editor:focus {
+  outline: none;
+  border-color: #1a73e8;
+}
+
+/* Scrollbar styling */
+.rdg::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.rdg::-webkit-scrollbar-track {
+  background-color: #f1f3f4;
+}
+
+.rdg::-webkit-scrollbar-thumb {
+  background-color: #dadce0;
+  border-radius: 6px;
+}
+
+.rdg::-webkit-scrollbar-thumb:hover {
+  background-color: #bdc1c6;
+}
+
+.rdg::-webkit-scrollbar-corner {
+  background-color: #f1f3f4;
+}
